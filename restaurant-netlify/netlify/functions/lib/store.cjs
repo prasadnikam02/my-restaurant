@@ -1,12 +1,13 @@
 // Storage layer: Postgres (Neon/Supabase) via pg.
-const {Pool} = require("pg");
-// Local-test hook: replace the real pool with the in-memory shim (test/run.js only).
+const { Pool } = require("pg");
+// Local-test hook (test/run.js only): lazy require, so bundling never needs the shim.
 const shims = new Map();
-if (process.env.USE_PG_SHIM === "1") {
-  const { shimPool } = require("../shim/pool.js");
-  shims.set("pool", shimPool);
-}
-const getPool = () => shims.get("pool");
+const getPool = () => {
+  if (process.env.USE_PG_SHIM === "1") {
+    if (!shims.has("pool")) shims.set("pool", require("../shim/pool.js").shimPool);
+  }
+  return shims.get("pool");
+};
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS kv (k text primary key, v jsonb not null, updated timestamptz not null default now());
