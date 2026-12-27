@@ -1,0 +1,8 @@
+[
+  { "id": "paneer-tikka", "section": "Starters", "name": "Paneer Tikka", "price": 249, "photo": "paneer-tikka.jpg", "ingredients": ["Onion", "Capsicum"], "toppings": [{ "name": "Mint chutney", "price": 0 }, { "name": "Lemon", "price": 0 }, { "name": "Extra paneer", "price": 60 }] },
+  { "id": "fries", "section": "Starters", "name": "Fries", "price": 119, "photo": "fries.jpg", "ingredients": ["Salt"], "toppings": [{ "name": "Peri peri", "price": 20 }, { "name": "Cheese dip", "price": 40 }] },
+  { "id": "margherita-pizza", "section": "Mains", "name": "Margherita Pizza", "price": 299, "photo": "margherita-pizza.jpg", "ingredients": ["Basil"], "toppings": [{ "name": "Extra cheese", "price": 60 }, { "name": "Olives", "price": 40 }] },
+  { "id": "veg-burger", "section": "Mains", "name": "Veg Burger", "price": 149, "photo": "veg-burger.jpg", "ingredients": ["Onion", "Tomato", "Lettuce"], "toppings": [{ "name": "Cheese slice", "price": 25 }] },
+  { "id": "pasta", "section": "Mains", "name": "Pasta", "price": 219, "photo": "pasta.jpg", "ingredients": ["Basil"], "toppings": [{ "name": "Extra cheese", "price": 60 }] },
+  { "id": "cold-coffee", "section": "Drinks", "name": "Cold Coffee", "price": 129, "photo": "cold-coffee.jpg", "ingredients": ["Sugar"], "toppings": [{ "name": "Ice cream", "price": 40 }] }
+]

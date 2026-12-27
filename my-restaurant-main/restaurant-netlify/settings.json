@@ -1,0 +1,12 @@
+{
+  "restaurantName": "Your Restaurant",
+  "tables": 12,
+  "firstOrderNumber": 107,
+  "demoPayments": true,
+  "upiId": "",
+  "deliveryOpen": true,
+  "takeawayOpen": true,
+  "publicAddress": "",
+  "n8nWebhookUrl": "",
+  "daysBetweenOffers": 7
+}

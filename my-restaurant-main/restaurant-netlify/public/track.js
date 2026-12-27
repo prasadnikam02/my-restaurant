@@ -1,0 +1,4 @@
+import { $app, api, h, lines, live, payBox, steps } from "./common.js";
+const path = "track/" + encodeURIComponent(location.pathname.split("/")[2]);
+const load = async () => { const { restaurant, order: o, bill } = await api(path); $app.replaceChildren(h("header", {}, h("span", {}, restaurant), h("b", { class: "tag" }, o.type === "delivery" ? "Delivery" : "Takeaway")), h("section", { class: "card centre" }, h("p", {}, "Your order number"), h("strong", { class: "huge" }, `#${o.number}`)), h("section", { class: "card" }, o.status === "served" ? h("p", { class: "tag ok" }, o.type === "delivery" ? "Delivered" : "Collected") : steps(o), lines(o)), o.status !== "cancelled" && payBox(bill, o.claimed, async (how) => { await api(path, { how }); await load(); }), h("p", { class: "quiet" }, "Keep this page open, or bookmark it. The status changes by itself.")); };
+live(load);
