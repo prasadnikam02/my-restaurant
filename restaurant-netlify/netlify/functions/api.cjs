@@ -6,12 +6,32 @@ const path = require("node:path");
 const {qrSvg} = require("./lib/qr.cjs");
 const store = require("./lib/store.cjs");
 
+const SETTINGS_JSON = {
+  "restaurantName": "Your Restaurant",
+  "tables": 12,
+  "firstOrderNumber": 107,
+  "demoPayments": true,
+  "upiId": "",
+  "deliveryOpen": true,
+  "takeawayOpen": true,
+  "publicAddress": "",
+  "n8nWebhookUrl": "",
+  "daysBetweenOffers": 7
+};
+const MENU_JSON = [
+  { "id": "paneer-tikka", "section": "Starters", "name": "Paneer Tikka", "price": 249, "photo": "paneer-tikka.jpg", "ingredients": ["Onion", "Capsicum"], "toppings": [{ "name": "Mint chutney", "price": 0 }, { "name": "Lemon", "price": 0 }, { "name": "Extra paneer", "price": 60 }] },
+  { "id": "fries", "section": "Starters", "name": "Fries", "price": 119, "photo": "fries.jpg", "ingredients": ["Salt"], "toppings": [{ "name": "Peri peri", "price": 20 }, { "name": "Cheese dip", "price": 40 }] },
+  { "id": "margherita-pizza", "section": "Mains", "name": "Margherita Pizza", "price": 299, "photo": "margherita-pizza.jpg", "ingredients": ["Basil"], "toppings": [{ "name": "Extra cheese", "price": 60 }, { "name": "Olives", "price": 40 }] },
+  { "id": "veg-burger", "section": "Mains", "name": "Veg Burger", "price": 149, "photo": "veg-burger.jpg", "ingredients": ["Onion", "Tomato", "Lettuce"], "toppings": [{ "name": "Cheese slice", "price": 25 }] },
+  { "id": "pasta", "section": "Mains", "name": "Pasta", "price": 219, "photo": "pasta.jpg", "ingredients": ["Basil"], "toppings": [{ "name": "Extra cheese", "price": 60 }] },
+  { "id": "cold-coffee", "section": "Drinks", "name": "Cold Coffee", "price": 129, "photo": "cold-coffee.jpg", "ingredients": ["Sugar"], "toppings": [{ "name": "Ice cream", "price": 40 }] }
+];
 const here = path.dirname(__filename);
 const up = (n) => path.join(...Array(n).fill(".."));
 const rootTry = (...cands) => { for (const c of cands) { try { return readJson(c); } catch {} } throw new Error("data file not found"); };
 const readJson = (f) => JSON.parse(readFileSync(f, "utf8").replace(/^\uFEFF/, ""));
-const settings = { ...rootTry(path.join(here, "../../settings.json"), path.join(process.cwd(), "settings.json"), path.join(here, "settings.json")), ...(process.env.N8N_WEBHOOK_URL ? { n8nWebhookUrl: process.env.N8N_WEBHOOK_URL } : {}) };
-const menu = rootTry(path.join(here, "../../menu.json"), path.join(process.cwd(), "menu.json"), path.join(here, "menu.json"));
+const settings = { ...SETTINGS_JSON, ...(process.env.N8N_WEBHOOK_URL ? { n8nWebhookUrl: process.env.N8N_WEBHOOK_URL } : {}) };
+const menu = MENU_JSON;
 const TABLES = Math.min(200, Math.max(1, Math.floor(Number(settings.tables) || 1)));
 const STEPS = ["new", "accepted", "preparing", "ready", "served"];
 
