@@ -6,9 +6,12 @@ const path = require("node:path");
 const {qrSvg} = require("./lib/qr.cjs");
 const store = require("./lib/store.cjs");
 
+const here = path.dirname(__filename);
+const up = (n) => path.join(...Array(n).fill(".."));
+const rootTry = (...cands) => { for (const c of cands) { try { return readJson(c); } catch {} } throw new Error("data file not found"); };
 const readJson = (f) => JSON.parse(readFileSync(f, "utf8").replace(/^\uFEFF/, ""));
-const settings = { ...readJson(path.join(process.cwd(), "settings.json")), ...(process.env.N8N_WEBHOOK_URL ? { n8nWebhookUrl: process.env.N8N_WEBHOOK_URL } : {}) };
-const menu = readJson(path.join(process.cwd(), "menu.json"));
+const settings = { ...rootTry(path.join(here, "../../settings.json"), path.join(process.cwd(), "settings.json"), path.join(here, "settings.json")), ...(process.env.N8N_WEBHOOK_URL ? { n8nWebhookUrl: process.env.N8N_WEBHOOK_URL } : {}) };
+const menu = rootTry(path.join(here, "../../menu.json"), path.join(process.cwd(), "menu.json"), path.join(here, "menu.json"));
 const TABLES = Math.min(200, Math.max(1, Math.floor(Number(settings.tables) || 1)));
 const STEPS = ["new", "accepted", "preparing", "ready", "served"];
 
